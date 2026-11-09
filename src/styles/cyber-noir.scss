@@ -1,0 +1,970 @@
+// =============================================================================
+// CYBER-INDUSTRIAL NOIR DESIGN SYSTEM — 2026 AWWWARDS STANDARD
+// Syed Salman Reza // Spatial Infrastructure Grid
+// =============================================================================
+
+:root {
+  --bg-void: #040508;
+  --bg-primary: #06080f;
+  --bg-surface: rgba(11, 14, 23, 0.82);
+  --bg-surface-elevated: rgba(16, 21, 35, 0.92);
+  --bg-card: rgba(14, 18, 30, 0.85);
+
+  --cyan: #00f2fe;
+  --cyan-dim: #0088cc;
+  --cyan-glow: rgba(0, 242, 254, 0.35);
+
+  --azure: #4facfe;
+  --azure-glow: rgba(79, 172, 254, 0.35);
+
+  --amber: #ffb300;
+  --amber-dim: #cc8800;
+  --amber-glow: rgba(255, 179, 0, 0.35);
+
+  --emerald: #00e676;
+  --emerald-glow: rgba(0, 230, 118, 0.35);
+
+  --purple: #a855f7;
+  --purple-glow: rgba(168, 85, 247, 0.35);
+
+  --text-main: #f0f4f8;
+  --text-muted: #8a99ad;
+  --text-dim: #4d5b6e;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-cyan: rgba(0, 242, 254, 0.3);
+  --border-cyan-active: rgba(0, 242, 254, 0.8);
+  --border-amber: rgba(255, 179, 0, 0.4);
+
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+// Reset & Base
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+button * {
+  pointer-events: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-void);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+// 3D Canvas
+.webgl-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  background-color: var(--bg-void);
+}
+
+// HUD Layer
+.cyber-hud {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 24px;
+
+  & > * {
+    pointer-events: auto;
+  }
+}
+
+// Top Telemetry Header Bar
+.hud-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+
+  .hud-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-surface);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border-cyan);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulse-glow 2s infinite ease-in-out;
+    }
+
+    .brand-title {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+    }
+
+    .brand-sep {
+      color: var(--text-dim);
+      font-size: 12px;
+    }
+
+    .brand-coords {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .hud-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+      &:hover {
+        border-color: var(--cyan);
+        box-shadow: 0 0 14px var(--cyan-glow);
+        transform: translateY(-1px);
+        color: var(--cyan);
+      }
+
+      &.active {
+        border-color: var(--cyan);
+        background: rgba(0, 242, 254, 0.12);
+        color: var(--cyan);
+      }
+
+      .eq-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 12px;
+
+        span {
+          width: 2px;
+          background: var(--cyan);
+          border-radius: 1px;
+          animation: eq-bounce 1s infinite alternate ease-in-out;
+
+          &:nth-child(1) { height: 6px; animation-delay: 0.1s; }
+          &:nth-child(2) { height: 12px; animation-delay: 0.3s; }
+          &:nth-child(3) { height: 8px; animation-delay: 0.2s; }
+          &:nth-child(4) { height: 10px; animation-delay: 0.4s; }
+        }
+
+        &.muted span {
+          animation: none;
+          height: 2px;
+          background: var(--text-dim);
+        }
+      }
+    }
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 14px var(--cyan); }
+}
+
+@keyframes eq-bounce {
+  0% { transform: scaleY(0.3); }
+  100% { transform: scaleY(1.1); }
+}
+
+// Center Proximity Docking Prompt
+.docking-prompt-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: float-prompt 2.5s infinite ease-in-out;
+
+  .docking-pill {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(6, 8, 15, 0.92);
+    border: 1px solid var(--cyan);
+    box-shadow: 0 0 30px var(--cyan-glow), inset 0 0 15px rgba(0, 242, 254, 0.1);
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      transform: scale(1.05);
+      background: rgba(0, 242, 254, 0.18);
+      box-shadow: 0 0 45px var(--cyan);
+    }
+
+    .key-badge {
+      background: var(--cyan);
+      color: var(--bg-void);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: var(--radius-xs);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .prompt-text {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-main);
+      text-transform: uppercase;
+    }
+
+    .sector-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan);
+    }
+  }
+
+  .prompt-desc {
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 3px 8px;
+    border-radius: var(--radius-xs);
+  }
+}
+
+@keyframes float-prompt {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-6px); }
+}
+
+// Flight Controls Info Badge (Bottom Left)
+.flight-guide-badge {
+  position: absolute;
+  bottom: 100px;
+  left: 24px;
+  background: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+
+  .key-group {
+    display: flex;
+    gap: 4px;
+
+    kbd {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      padding: 2px 6px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+  }
+
+  .speed-gauge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-left: 1px solid var(--border-subtle);
+    padding-left: 10px;
+
+    .gauge-bar-wrap {
+      width: 48px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+
+      .gauge-bar {
+        height: 100%;
+        background: var(--cyan);
+        box-shadow: 0 0 6px var(--cyan);
+        transition: width 0.1s linear;
+      }
+    }
+  }
+}
+
+// Tactical Radar / Minimap (Bottom Right)
+.minimap-radar {
+  position: absolute;
+  bottom: 100px;
+  right: 24px;
+  width: 140px;
+  height: 140px;
+  background: rgba(6, 8, 15, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  position: relative;
+
+  .radar-ring {
+    position: absolute;
+    border: 1px dashed rgba(0, 242, 254, 0.2);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    &.r1 { width: 50px; height: 50px; }
+    &.r2 { width: 95px; height: 95px; }
+    &.r3 { width: 135px; height: 135px; }
+  }
+
+  .radar-axis-x {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(0, 242, 254, 0.15);
+  }
+
+  .radar-axis-y {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(0, 242, 254, 0.15);
+  }
+
+  .radar-sweep {
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 0deg, rgba(0, 242, 254, 0.25) 0deg, transparent 60deg, transparent 360deg);
+    border-radius: 50%;
+    animation: radar-spin 4s linear infinite;
+  }
+
+  .radar-drone-blip {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 10px #fff;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+  }
+
+  .radar-sector-blip {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: translate(-50%, -50%) scale(1.8);
+    }
+  }
+
+  .radar-label {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    pointer-events: none;
+  }
+}
+
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+// Bottom Sector Teleport Dock
+.sector-dock {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  .dock-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-surface-elevated);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 10px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    max-width: 95vw;
+    overflow-x: auto;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dock-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-main);
+        border-color: var(--border-subtle);
+      }
+
+      &.active {
+        background: rgba(0, 242, 254, 0.12);
+        color: var(--cyan);
+        border-color: var(--border-cyan);
+        box-shadow: 0 0 16px var(--cyan-glow);
+      }
+
+      .chip-num {
+        font-size: 9px;
+        opacity: 0.6;
+        padding: 2px 4px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 2px;
+      }
+
+      .chip-icon {
+        display: flex;
+        align-items: center;
+      }
+    }
+  }
+}
+
+// Mobile Virtual Touch Joystick
+.mobile-flightstick-container {
+  display: none;
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(6, 8, 15, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-cyan);
+  touch-action: none;
+  user-select: none;
+  z-index: 25;
+
+  .stick-knob {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--cyan) 10%, rgba(0, 242, 254, 0.3) 90%);
+    box-shadow: 0 0 20px var(--cyan-glow);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .stick-label {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+}
+
+// Active Chamber View Modal & Overlays
+.chamber-viewport-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 30;
+  background: rgba(4, 5, 8, 0.88);
+  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 32px;
+  animation: chamber-fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--border-cyan);
+    border-radius: 3px;
+  }
+
+  .chamber-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+
+    .chamber-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      .chamber-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--cyan);
+        letter-spacing: 0.08em;
+      }
+
+      .chamber-main-heading {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--text-main);
+      }
+    }
+
+    .chamber-exit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan);
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: var(--cyan);
+        color: var(--bg-void);
+        box-shadow: 0 0 20px var(--cyan);
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  .chamber-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@keyframes chamber-fade-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+// Interactive Chamber Panels (FinTech, SaaS, AI, Hardware, Constellation, Command)
+.chamber-panel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chamber-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-subtitle {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+}
+
+// Monospace Code / Packet / Register Box
+.terminal-block {
+  background: rgba(4, 6, 12, 0.95);
+  border: 1px solid rgba(0, 242, 254, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--cyan);
+  overflow-x: auto;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+
+  .line-comment { color: var(--text-dim); }
+  .line-key { color: var(--amber); }
+  .line-val { color: var(--text-main); }
+  .line-highlight { color: var(--emerald); font-weight: 700; }
+}
+
+// Accessible Hidden SEO Mirror
+.sr-only-seo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Responsive Touch Media Query
+@media (max-width: 768px) {
+  .mobile-flightstick-container {
+    display: block;
+  }
+
+  .flight-guide-badge {
+    display: none;
+  }
+
+  .minimap-radar {
+    width: 100px;
+    height: 100px;
+    bottom: 90px;
+    right: 16px;
+  }
+
+  .hud-top-bar {
+    .hud-brand .brand-coords {
+      display: none;
+    }
+  }
+
+  .chamber-viewport-overlay {
+    padding: 16px;
+
+    .chamber-header-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+  }
+}
+
+// =============================================================================
+// DRIVING-CITY GAME LAYER (objective tracker, win banner, warp veil)
+// =============================================================================
+
+.warp-veil {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 242, 254, 0.22), rgba(4, 6, 13, 0.92) 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 60;
+}
+
+.warp-veil.on {
+  opacity: 1;
+}
+
+.chamber-enter {
+  animation: chamber-rise 0.45s ease;
+}
+
+@keyframes chamber-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.objective-panel {
+  position: fixed;
+  top: 64px;
+  left: 16px;
+  z-index: 40;
+  background: var(--bg-card);
+  border: 1px solid var(--border-cyan);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-main);
+  backdrop-filter: blur(12px);
+  min-width: 168px;
+
+  .obj-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+  }
+
+  .obj-ico {
+    color: var(--cyan);
+  }
+
+  .timer-row {
+    color: var(--amber);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+  }
+}
+
+.shard-pips,
+.sector-pips {
+  display: flex;
+  gap: 4px;
+  margin: 2px 0 6px;
+
+  .pip {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .pip.lit {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    box-shadow: 0 0 6px var(--cyan-glow);
+  }
+}
+
+.hud-mini-btn {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+  background: transparent;
+  border: 1px solid var(--border-cyan);
+  border-radius: var(--radius-xs);
+  padding: 3px 8px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(0, 242, 254, 0.12);
+  }
+}
+
+.win-banner {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  text-align: center;
+  background: rgba(6, 10, 18, 0.94);
+  border: 1px solid var(--amber);
+  border-radius: var(--radius-md);
+  padding: 12px 28px;
+  font-family: var(--font-mono);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 32px rgba(255, 179, 0, 0.25);
+
+  .win-title {
+    color: var(--amber);
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.2em;
+  }
+
+  .win-sub {
+    color: var(--text-main);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    margin: 6px 0 10px;
+  }
+
+  .hud-mini-btn {
+    margin-left: 0;
+    color: var(--amber);
+    border-color: var(--border-amber);
+  }
+}
+
+@media (max-width: 640px) {
+  // Stats panel goes top-left, compact, clear of the car and the stick
+  .objective-panel {
+    top: 60px;
+    bottom: auto;
+    left: 8px;
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: 9px;
+
+    .shard-pips .pip,
+    .sector-pips .pip {
+      width: 7px;
+      height: 7px;
+    }
+  }
+
+  // Flight stick floats above the sector dock bar, never on top of it
+  .mobile-flightstick-container {
+    bottom: 118px;
+    left: 14px;
+    width: 104px;
+    height: 104px;
+  }
+
+  // Radar sits above the dock on the right, clear of the stats panel
+  .minimap-radar {
+    bottom: 196px;
+  }
+
+  .hud-top-bar {
+    padding: 8px 10px;
+    gap: 8px;
+
+    .hud-brand .brand-title {
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .hud-brand .brand-sep {
+      display: none;
+    }
+
+    .hud-top-actions .hud-btn {
+      font-size: 9px;
+      white-space: nowrap;
+      padding: 6px 8px;
+    }
+  }
+
+  .win-banner {
+    width: calc(100% - 32px);
+    padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chamber-enter {
+    animation: none;
+  }
+
+  .warp-veil {
+    transition: none;
+  }
+}

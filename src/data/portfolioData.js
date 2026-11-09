@@ -66,6 +66,160 @@ export const CORE_PILLARS = [
   }
 ];
 
+export const SECTORS = [
+  {
+    id: "fintech",
+    name: "FinTech Vault & Banking Switch",
+    shortName: "FinTech Switch",
+    tagline: "ISO-8583 & ATM ELECTRONIC JOURNALS",
+    position: [-32, 0, -28],
+    dockPosition: [-32, 0.5, -20],
+    color: "#00f2fe",
+    secondaryColor: "#0088cc",
+    icon: "ShieldCheck",
+    chamberTitle: "FinTech Vault & ISO-8583 Protocol Chamber",
+    description: "Mission-critical ISO-8583 transaction switching, ATM NDC electronic-journal extraction, and reconciliation microservices.",
+    stats: "0.00% Transaction Drift // ISO-8583:1987"
+  },
+  {
+    id: "saas",
+    name: "SaaS Citadel & Cloud Farm",
+    shortName: "Multi-Tenant SaaS",
+    tagline: "TENANT ISOLATION & LEDGER ENGINES",
+    position: [32, 0, -28],
+    dockPosition: [32, 0.5, -20],
+    color: "#4facfe",
+    secondaryColor: "#0051ff",
+    icon: "Server",
+    chamberTitle: "Multi-Tenant Cloud Server Rack & Ledger Chamber",
+    description: "High-concurrency multi-tenant backends with rigorous X-Tenant-ID isolation, Laravel 12 Sanctum, and inventory ledgers.",
+    stats: "Strict Row-Level Isolation // Laravel 12"
+  },
+  {
+    id: "ai",
+    name: "Quantum AI Foundry & MCP Lab",
+    shortName: "AI & MCP Tools",
+    tagline: "MODEL CONTEXT PROTOCOL & LLM PROXIES",
+    position: [-36, 0, 24],
+    dockPosition: [-36, 0.5, 16],
+    color: "#00e676",
+    secondaryColor: "#00b0ff",
+    icon: "Cpu",
+    chamberTitle: "Autonomous AI Agents & MCP Execution Lab",
+    description: "Official Model Context Protocol (MCP) servers (MapLibre GIS, Material 3) and multi-provider LLM failover routing.",
+    stats: "1.7B Tokens/Mo Proxy // 16 Free Tiers"
+  },
+  {
+    id: "hardware",
+    name: "POS Hardware & Silicon Fab",
+    shortName: "Embedded C / POS",
+    tagline: "INTERRUPT DRIVEN C & THERMAL DMA",
+    position: [36, 0, 24],
+    dockPosition: [36, 0.5, 16],
+    color: "#ffb300",
+    secondaryColor: "#ff6d00",
+    icon: "Terminal",
+    chamberTitle: "Embedded C Hardware Workbench & Memory Inspector",
+    description: "Low-level embedded C firmware for the SR600Mini POS terminal, interrupt routines, magnetic track decoding, and thermal print drivers.",
+    stats: "SR600Mini Firmware // 384-Dot Thermal DMA"
+  },
+  {
+    id: "constellation",
+    name: "CodeStorm Constellation Spire",
+    shortName: "110 Systems Archive",
+    tagline: "AUDITED CODEBASE MATRIX",
+    position: [0, 0, -8],
+    dockPosition: [0, 0.5, -0.5],
+    color: "#a855f7",
+    secondaryColor: "#00f2fe",
+    icon: "Layers",
+    chamberTitle: "110 Audited Systems Matrix & Archive",
+    description: "Full searchable database of 110 audited systems across syed-reza98 and CodeStorm-Hub open-source engineering.",
+    stats: "95 Source Repos + 15 Contributed Forks"
+  },
+  {
+    id: "command",
+    name: "The Architect's Command Deck",
+    shortName: "Dossier & Dispatch",
+    tagline: "FOUNDER DOSSIER & ENCRYPTED TRANSMISSION",
+    position: [0, 0, 38],
+    dockPosition: [0, 0.5, 30],
+    color: "#ffffff",
+    secondaryColor: "#00f2fe",
+    icon: "Radio",
+    chamberTitle: "Architect's Command Deck & Encrypted Dispatch",
+    description: "Syed Salman Reza's background, core systems engineering philosophies, career timeline, and encrypted contact dispatch.",
+    stats: "23.8103° N, 90.4125° E // Dhaka Terminal"
+  }
+];
+
+export const HARDWARE_REGISTERS = [
+  { reg: "REG_KYBD_STATUS", address: "0x004A2F80", hex: "0x00000001", state: "KEY_PRESSED (ENTER)", interrupt: "IRQ_4", desc: "Mechanical keypad interrupt latch" },
+  { reg: "REG_MAG_TRACK2", address: "0x004A2F84", hex: "0x541289******4210", state: "PARSED_OK", interrupt: "IRQ_7", desc: "Magnetic stripe head decode buffer" },
+  { reg: "REG_PRN_THERMAL", address: "0x004A2F88", hex: "0x0000FF00", state: "BUFFER_READY (384 dots)", interrupt: "DMA_2", desc: "High-speed thermal print head DMA channel" },
+  { reg: "REG_TX_FIFO", address: "0x004A2F8C", hex: "0x000000E8", state: "232 BYTES PACKED", interrupt: "UART_1", desc: "ISO-8583 transmission FIFO ring buffer" },
+  { reg: "REG_SYS_WATCHDOG", address: "0x004A2F90", hex: "0x00000000", state: "TICK_OK (0ms)", interrupt: "TIMER_0", desc: "Hardware watchdog timer heartbeat" }
+];
+
+export const MCP_TOOLS = [
+  {
+    id: "maplibre",
+    name: "maplibre_mcp",
+    tool: "generate_vector_tile_spec",
+    domain: "GIS & Spatial AI",
+    desc: "Empowers autonomous AI agents to validate and style GIS vector map layers.",
+    sampleParams: {
+      source: "osm-liberty-vector",
+      stylePreset: "dark-tactical",
+      zoomRange: [0, 16],
+      features: ["roads", "waterways", "buildings", "contours"]
+    },
+    sampleOutput: {
+      status: "success",
+      vectorLayerId: "layer-osm-dark-v2",
+      styleUrl: "https://tiles.codestorm.org/v1/dark-tactical.json",
+      glyphs: "https://fonts.codestorm.org/{fontstack}/{range}.pbf",
+      projection: "EPSG:3857 (Web Mercator)"
+    }
+  },
+  {
+    id: "material3",
+    name: "material-3-mcp-plugin",
+    tool: "get_design_token_palette",
+    domain: "Autonomous UI Design",
+    desc: "Retrieves official Material 3 tonal color palettes & accessibility contrast ratios for agents.",
+    sampleParams: {
+      seedColor: "#00F2FE",
+      contrastLevel: "high_contrast",
+      colorSpace: "HCT"
+    },
+    sampleOutput: {
+      primary: { tone40: "#006874", tone80: "#4DD8E6", tone90: "#A4EEF7" },
+      onPrimary: "#00363D",
+      surfaceContainer: "#1C2128",
+      wcagRatio: "7.4:1 (AAA Compliant)"
+    }
+  },
+  {
+    id: "freellm",
+    name: "freellmapi",
+    tool: "route_provider_failover",
+    domain: "High-Concurrency AI Proxy",
+    desc: "Smart-routes LLM inference requests across 16 free tiers with automated fallback.",
+    sampleParams: {
+      promptTokens: 412,
+      latencyBudgetMs: 800,
+      candidateProviders: ["gemini-flash", "groq-llama", "deepseek", "mistral"]
+    },
+    sampleOutput: {
+      routedTo: "groq-llama-3.3-70b",
+      ttftMs: 142,
+      failoverCount: 0,
+      tokensRemainingPool: "1.68B / 1.70B"
+    }
+  }
+];
+
 export const FEATURED_SHOWCASE = [
   {
     id: "stormcom",
